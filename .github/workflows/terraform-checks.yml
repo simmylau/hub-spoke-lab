@@ -1,0 +1,36 @@
+name: Terraform checks
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+    //Note that pull_request runs the workflow for pull requests targeting main, including new pushes to an open pull request. workflow_dispatch lets you start it manually after the workflow is on the default branch.
+
+    permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.1
+      - name: Terraform fmt
+        run: terraform fmt -check -recursive
+
+      - name: Terraform init
+        run: terraform init -backend=false
+
+      - name: Terraform validate
+        run: terraform validate
+
+//Note that run executes a shell command. fmt -check -recursive checks formatting without changing files. init -backend=false installs providers and modules without connecting to state. validate checks the configuration; it does not plan or contact Azure. If a step fails, the remaining steps do not run.
+// Note that contents read allows repository access without write permission. A job groups steps on a runner; checks runs on a fresh GitHub-hosted Ubuntu runner. Add the following steps under steps, indented as shown.
+// Note that uses runs a reusable action. actions/checkout copies the pull request's code onto the runner. hashicorp/setup-terraform installs the specified Terraform version.
+
