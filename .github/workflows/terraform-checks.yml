@@ -31,7 +31,6 @@ jobs:
         run: terraform validate
 
 //Note that run executes a shell command. fmt -check -recursive checks formatting without changing files. init -backend=false installs providers and modules without connecting to state. validate checks the configuration; it does not plan or contact Azure. If a step fails, the remaining steps do not run.
-
-  // Note that contents read allows repository access without write permission. A job groups steps on a runner; checks runs on a fresh GitHub-hosted Ubuntu runner. Add the following steps under steps, indented as shown.
-  // Note that uses runs a reusable action. actions/checkout copies the pull request's code onto the runner. hashicorp/setup-terraform installs the specified Terraform version.
+// Note that contents read allows repository access without write permission. A job groups steps on a runner; checks runs on a fresh GitHub-hosted Ubuntu runner. Add the following steps under steps, indented as shown.
+// Note that uses runs a reusable action. actions/checkout copies the pull request's code onto the runner. hashicorp/setup-terraform installs the specified Terraform version.
 
