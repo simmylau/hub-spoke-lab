@@ -26,7 +26,6 @@ spokes = {
     subnets       = { workload = "10.6.1.0/24" }
   }
 }
-
 tags = {
   owner = "u04-lab8"
 }
